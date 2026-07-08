@@ -1,5 +1,6 @@
 package com.example.taskmanger.features.login.data.repository
 
+import com.example.taskmanger.features.login.data.mapper.LoginMapper
 import com.example.taskmanger.features.login.domain.model.User
 import com.example.taskmanger.features.login.domain.repository.LoginRepository
 import kotlinx.coroutines.delay
@@ -15,7 +16,7 @@ class LoginRepositoryImpl @Inject constructor() : LoginRepository {
         
         return if (username == "admin" && password == "password") {
             Result.success(
-                User(
+                LoginMapper.mapToDomain(
                     id = "1",
                     username = "admin",
                     email = "admin@example.com",

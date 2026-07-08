@@ -38,6 +38,8 @@ Mutable global state
 
 Always create BaseViewModel
 
+Always add preview for components and screens
+
 Never duplicate code.
 
 Always follow existing project style.

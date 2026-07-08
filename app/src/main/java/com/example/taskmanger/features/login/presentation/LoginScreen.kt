@@ -28,6 +28,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.flow.collectLatest
 
+import androidx.compose.ui.tooling.preview.Preview
+import com.example.taskmanger.ui.theme.TaskMangerTheme
+
 /**
  * Login screen implementation.
  */
@@ -57,6 +60,22 @@ fun LoginScreen(
         }
     }
 
+    LoginContent(
+        state = state,
+        onIntent = viewModel::onIntent,
+        snackbarHostState = snackbarHostState
+    )
+}
+
+/**
+ * Stateless content for the Login screen.
+ */
+@Composable
+private fun LoginContent(
+    state: LoginContract.State,
+    onIntent: (LoginContract.Intent) -> Unit,
+    snackbarHostState: SnackbarHostState
+) {
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { padding ->
@@ -77,32 +96,32 @@ fun LoginScreen(
                     text = "Login",
                     style = MaterialTheme.typography.headlineLarge
                 )
-                
+
                 Spacer(modifier = Modifier.height(32.dp))
-                
+
                 OutlinedTextField(
                     value = state.username,
-                    onValueChange = { viewModel.onIntent(LoginContract.Intent.OnUsernameChanged(it)) },
+                    onValueChange = { onIntent(LoginContract.Intent.OnUsernameChanged(it)) },
                     label = { Text("Username") },
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !state.isLoading
                 )
-                
+
                 Spacer(modifier = Modifier.height(8.dp))
-                
+
                 OutlinedTextField(
                     value = state.password,
-                    onValueChange = { viewModel.onIntent(LoginContract.Intent.OnPasswordChanged(it)) },
+                    onValueChange = { onIntent(LoginContract.Intent.OnPasswordChanged(it)) },
                     label = { Text("Password") },
                     modifier = Modifier.fillMaxWidth(),
                     visualTransformation = PasswordVisualTransformation(),
                     enabled = !state.isLoading
                 )
-                
+
                 Spacer(modifier = Modifier.height(24.dp))
-                
+
                 Button(
-                    onClick = { viewModel.onIntent(LoginContract.Intent.OnLoginClicked) },
+                    onClick = { onIntent(LoginContract.Intent.OnLoginClicked) },
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !state.isLoading
                 ) {
@@ -117,5 +136,29 @@ fun LoginScreen(
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true, name = "Login Screen - Default")
+@Composable
+private fun LoginScreenPreview() {
+    TaskMangerTheme {
+        LoginContent(
+            state = LoginContract.State(),
+            onIntent = {},
+            snackbarHostState = remember { SnackbarHostState() }
+        )
+    }
+}
+
+@Preview(showBackground = true, name = "Login Screen - Loading")
+@Composable
+private fun LoginScreenLoadingPreview() {
+    TaskMangerTheme {
+        LoginContent(
+            state = LoginContract.State(isLoading = true),
+            onIntent = {},
+            snackbarHostState = remember { SnackbarHostState() }
+        )
     }
 }
