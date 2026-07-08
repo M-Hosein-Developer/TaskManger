@@ -32,11 +32,11 @@ Loading state
 
 Never use
 
-LiveData
-
 GlobalScope
 
 Mutable global state
+
+Always create BaseViewModel
 
 Never duplicate code.
 
